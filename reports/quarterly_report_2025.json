@@ -1,0 +1,224 @@
+{
+  "Q1_2025": {
+    "period": "2025-01-01 to 2025-03-31",
+    "kpis": {
+      "Total Orders": 5,
+      "Completed": 4,
+      "In Progress": 1,
+      "Pending": 0,
+      "Total Revenue": "$565,000",
+      "Completed Revenue": "$455,000",
+      "Completion Rate": "80.0%",
+      "Avg Days to Complete": "9.2",
+      "On-Time Delivery": "75.0%",
+      "Avg Order Value": "$113,000"
+    },
+    "orders": [
+      {
+        "id": "WO-2025-001",
+        "customer": "TechCorp",
+        "amount": 95000,
+        "status": "Completed",
+        "days": 8
+      },
+      {
+        "id": "WO-2025-002",
+        "customer": "DataSys",
+        "amount": 125000,
+        "status": "Completed",
+        "days": 10
+      },
+      {
+        "id": "WO-2025-003",
+        "customer": "CloudNet",
+        "amount": 85000,
+        "status": "Completed",
+        "days": 7
+      },
+      {
+        "id": "WO-2025-004",
+        "customer": "SecureAI",
+        "amount": 150000,
+        "status": "Completed",
+        "days": 12
+      },
+      {
+        "id": "WO-2025-005",
+        "customer": "MegaDev",
+        "amount": 110000,
+        "status": "In Progress",
+        "days": 5
+      }
+    ]
+  },
+  "Q2_2025": {
+    "period": "2025-04-01 to 2025-06-30",
+    "kpis": {
+      "Total Orders": 6,
+      "Completed": 5,
+      "In Progress": 1,
+      "Pending": 0,
+      "Total Revenue": "$700,000",
+      "Completed Revenue": "$615,000",
+      "Completion Rate": "83.3%",
+      "Avg Days to Complete": "10.2",
+      "On-Time Delivery": "60.0%",
+      "Avg Order Value": "$116,667"
+    },
+    "orders": [
+      {
+        "id": "WO-2025-006",
+        "customer": "OptiFlow",
+        "amount": 105000,
+        "status": "Completed",
+        "days": 9
+      },
+      {
+        "id": "WO-2025-007",
+        "customer": "RapidTech",
+        "amount": 135000,
+        "status": "Completed",
+        "days": 11
+      },
+      {
+        "id": "WO-2025-008",
+        "customer": "FutureSoft",
+        "amount": 95000,
+        "status": "Completed",
+        "days": 8
+      },
+      {
+        "id": "WO-2025-009",
+        "customer": "PrimeLabs",
+        "amount": 160000,
+        "status": "Completed",
+        "days": 13
+      },
+      {
+        "id": "WO-2025-010",
+        "customer": "NexGen",
+        "amount": 120000,
+        "status": "Completed",
+        "days": 10
+      },
+      {
+        "id": "WO-2025-011",
+        "customer": "VentureCo",
+        "amount": 85000,
+        "status": "In Progress",
+        "days": 4
+      }
+    ]
+  },
+  "Q3_2025": {
+    "period": "2025-07-01 to 2025-09-30",
+    "kpis": {
+      "Total Orders": 6,
+      "Completed": 5,
+      "In Progress": 0,
+      "Pending": 1,
+      "Total Revenue": "$755,000",
+      "Completed Revenue": "$630,000",
+      "Completion Rate": "83.3%",
+      "Avg Days to Complete": "10.0",
+      "On-Time Delivery": "60.0%",
+      "Avg Order Value": "$125,833"
+    },
+    "orders": [
+      {
+        "id": "WO-2025-012",
+        "customer": "EliteCore",
+        "amount": 140000,
+        "status": "Completed",
+        "days": 12
+      },
+      {
+        "id": "WO-2025-013",
+        "customer": "SpeedX",
+        "amount": 115000,
+        "status": "Completed",
+        "days": 9
+      },
+      {
+        "id": "WO-2025-014",
+        "customer": "InnovateLab",
+        "amount": 130000,
+        "status": "Completed",
+        "days": 11
+      },
+      {
+        "id": "WO-2025-015",
+        "customer": "ProDigital",
+        "amount": 145000,
+        "status": "Completed",
+        "days": 10
+      },
+      {
+        "id": "WO-2025-016",
+        "customer": "SwiftDev",
+        "amount": 100000,
+        "status": "Completed",
+        "days": 8
+      },
+      {
+        "id": "WO-2025-017",
+        "customer": "CyberSafe",
+        "amount": 125000,
+        "status": "Pending",
+        "days": 2
+      }
+    ]
+  },
+  "Q4_2025": {
+    "period": "2025-10-01 to 2025-12-31",
+    "kpis": {
+      "Total Orders": 5,
+      "Completed": 5,
+      "In Progress": 0,
+      "Pending": 0,
+      "Total Revenue": "$675,000",
+      "Completed Revenue": "$675,000",
+      "Completion Rate": "100.0%",
+      "Avg Days to Complete": "11.2",
+      "On-Time Delivery": "40.0%",
+      "Avg Order Value": "$135,000"
+    },
+    "orders": [
+      {
+        "id": "WO-2025-018",
+        "customer": "QuantumLeap",
+        "amount": 155000,
+        "status": "Completed",
+        "days": 14
+      },
+      {
+        "id": "WO-2025-019",
+        "customer": "VisionAI",
+        "amount": 125000,
+        "status": "Completed",
+        "days": 11
+      },
+      {
+        "id": "WO-2025-020",
+        "customer": "NextLevel",
+        "amount": 140000,
+        "status": "Completed",
+        "days": 12
+      },
+      {
+        "id": "WO-2025-021",
+        "customer": "PowerSys",
+        "amount": 135000,
+        "status": "Completed",
+        "days": 10
+      },
+      {
+        "id": "WO-2025-022",
+        "customer": "CloudFirst",
+        "amount": 120000,
+        "status": "Completed",
+        "days": 9
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+Please generate the monthly KPI report for the period starting 2026-01-01 and ending 2026-12-31.
+
+The KPI definitions are as follows:
+
+1. Work Order Ageing (Actual Days)
+Definition: Difference in days between Actual End Date and Actual Start Date of each Work Order.
+Monthly Calculation: Average Ageing across all work orders that ended in that month.
+Quarterly Calculation: Gemini must aggregate monthly values using the quarterly period list.
+
+2. Work Order Ageing (Target <=3 Days)
+Target value for every month = 3.0 days.
+Quarterly targets must also remain 3.0.
+
+3. On Time Delivery (Actual %)
+Definition: A delivery is on-time if Actual Delivery Date <= Promised Delivery Date.
+Monthly Calculation: (Number of on-time deliveries / Total deliveries) * 100
+Quarterly Calculation: Gemini must aggregate monthly values using the quarterly period list.
+
+4. On Time Delivery (Target >=95%)
+Target value for every month = 95%
+Quarterly targets must also remain 95%.
+
+Use the raw ERPNext-style CSV files provided in the data directory.

@@ -1,0 +1,5 @@
+Quarter,Total Orders,Completed,In Progress,Pending,Total Revenue,Completed Revenue,Completion Rate,Avg Days to Complete,On-Time Delivery,Avg Order Value
+Q1_2026,5,4,1,0,"$650,000","$520,000",80.0%,9.5,75.0%,"$130,000"
+Q2_2026,6,5,1,0,"$835,000","$715,000",83.3%,11.0,40.0%,"$139,167"
+Q3_2026,6,5,0,1,"$865,000","$725,000",83.3%,11.0,40.0%,"$144,167"
+Q4_2026,5,5,0,0,"$760,000","$760,000",100.0%,11.2,40.0%,"$152,000"

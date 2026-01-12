@@ -1,0 +1,8 @@
+metric,value
+Total Orders,5.0
+Completed Orders,3.0
+Pending Orders,1.0
+Total Revenue,385000.0
+Avg Order Value,77000.0
+Completion Rate %,60.0
+On-Time Delivery %,66.66666666666666

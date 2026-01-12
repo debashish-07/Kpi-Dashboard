@@ -1,0 +1,64 @@
+{
+  "ownership": [
+    {
+      "kpiId": "otd",
+      "primaryOwner": {
+        "department": "Logistics",
+        "role": "Logistics Manager",
+        "accountability": "Ensure timely delivery of all orders"
+      },
+      "secondaryOwners": [
+        {
+          "department": "Operations",
+          "role": "Operations Lead"
+        },
+        {
+          "department": "Supply Chain",
+          "role": "Supply Chain Coordinator"
+        }
+      ],
+      "escalationPath": ["Logistics Manager", "VP Operations", "Director Supply Chain"],
+      "reviewFrequency": "weekly",
+      "targetAudience": ["Management", "Executive"]
+    },
+    {
+      "kpiId": "woa",
+      "primaryOwner": {
+        "department": "Operations",
+        "role": "Operations Manager",
+        "accountability": "Reduce work order processing time"
+      },
+      "secondaryOwners": [
+        {
+          "department": "Quality",
+          "role": "QA Lead"
+        }
+      ],
+      "escalationPath": ["Operations Manager", "VP Operations"],
+      "reviewFrequency": "daily",
+      "targetAudience": ["Team", "Management"]
+    },
+    {
+      "kpiId": "orders_pending",
+      "primaryOwner": {
+        "department": "Operations",
+        "role": "Order Processing Lead",
+        "accountability": "Maintain low pending order queue"
+      },
+      "secondaryOwners": [
+        {
+          "department": "Operations",
+          "role": "Operations Manager"
+        }
+      ],
+      "escalationPath": ["Order Processing Lead", "Operations Manager"],
+      "reviewFrequency": "daily",
+      "targetAudience": ["Team", "Management"]
+    }
+  ],
+  "metadata": {
+    "lastUpdated": "2026-01-09T11:05:00Z",
+    "totalOwnerships": 3,
+    "documentationStatus": "complete"
+  }
+}

@@ -1,0 +1,6 @@
+order_id,customer,amount,status,days_to_complete,created_date,completed_date,revenue_variance,sla_compliant
+WO001,Acme Corp,50000,Completed,5.0,2026-01-01,2026-01-06,-27000.0,True
+WO002,Beta Inc,75000,In Progress,,2026-01-02,,-2000.0,False
+WO003,Gamma LLC,120000,Completed,3.0,2026-01-03,2026-01-04,43000.0,True
+WO004,Delta Co,45000,Pending,0.0,2026-01-04,,-32000.0,True
+WO005,Epsilon Ltd,95000,Completed,7.0,2026-01-05,2026-01-08,18000.0,False

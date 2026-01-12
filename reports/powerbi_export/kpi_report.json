@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-01-08T13:55:17.980379",
+  "kpis": {
+    "completion_rate": 60.0,
+    "avg_order_value": 77000.0,
+    "total_revenue": "385000",
+    "avg_days_to_complete": 5.0,
+    "on_time_rate": 66.66666666666666
+  },
+  "insights": [
+    "Solid completion rate at 60-80%. Monitor pending orders.",
+    "On-time delivery at 50-80%. Room for optimization.",
+    "Stable revenue base established with positive momentum"
+  ],
+  "validations": [
+    "[OK] Completion rate above threshold (60%+)",
+    "[OK] Revenue positive",
+    "[OK] Average order value within range",
+    "[OK] On-time delivery above 50%"
+  ],
+  "data_summary": {
+    "total_orders": 5,
+    "report_period": "Q1 2026"
+  }
+}

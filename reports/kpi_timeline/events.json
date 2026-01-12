@@ -1,0 +1,10 @@
+[
+  {
+    "timestamp": "2026-01-12T10:54:38.553366",
+    "kpi_id": "system",
+    "event_type": "initialization",
+    "details": {
+      "message": "System initialized"
+    }
+  }
+]

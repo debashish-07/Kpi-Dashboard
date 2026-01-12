@@ -1,0 +1,80 @@
+{
+  "version": "2026-01-06",
+  "defaults": {
+    "aiBudget": {
+      "dailyUsd": 20,
+      "perCallUsd": 0.05,
+      "maxTokens": 768
+    },
+    "dataQuality": {
+      "minCompleteness": 0.95,
+      "maxAgeDays": 30
+    }
+  },
+  "validation": {
+    "deviationThreshold": 10,
+    "minAIConfidence": 0.7,
+    "maxNegativeDays": 0,
+    "percentageRangeMin": 0,
+    "percentageRangeMax": 100,
+    "baselineComparisonTolerance": 10
+  },
+  "testing": {
+    "sampleValidationSize": 5,
+    "sampleValidationTolerance": 5,
+    "baselinePeriods": ["previous_month", "previous_quarter", "previous_year"],
+    "exceptionReviewTriggers": ["low_confidence", "new_kpi", "deviation_beyond_threshold"]
+  },
+  "powerbi": {
+    "enabled": true,
+    "exportFormat": "csv",
+    "includeTrends": true,
+    "includeAlerts": true,
+    "exportDir": "reports/powerbi_export",
+    "refreshFrequency": "daily"
+  },
+  "datasets": {
+    "work_orders": {
+      "path": "public/data/work_orders.csv",
+      "primaryKey": "work_order_number",
+      "dateFields": ["actual_start_date", "actual_end_date"],
+      "requiredFields": ["actual_start_date", "actual_end_date"]
+    },
+    "sales_orders": {
+      "path": "public/data/sales_orders.csv",
+      "primaryKey": "sales_order_number",
+      "dateFields": ["delivery_date", "actual_delivery_date"],
+      "requiredFields": ["delivery_date", "actual_delivery_date"]
+    }
+  },
+  "kpis": [
+    {
+      "id": "work_order_ageing",
+      "name": "Work Order Ageing",
+      "source": "work_orders",
+      "uom": "days",
+      "target": { "operator": "<=", "value": 3 },
+      "periods": ["month", "quarter", "year"],
+      "calculation": "avg(actual_end_date - actual_start_date)",
+      "ai": {
+        "enabled": true,
+        "trigger": "exceptions_only",
+        "promptTemplate": "Explain root causes for ageing above {{target}} days for {{period}}"
+      }
+    },
+    {
+      "id": "on_time_delivery",
+      "name": "On Time Delivery",
+      "source": "sales_orders",
+      "uom": "pct",
+      "target": { "operator": ">=", "value": 95 },
+      "periods": ["month", "quarter", "year"],
+      "calculation": "pct(actual_delivery_date <= delivery_date)",
+      "ai": {
+        "enabled": true,
+        "trigger": "exceptions_only",
+        "promptTemplate": "Summarize reasons for OTD below {{target}}% for {{period}}"
+      }
+    }
+  ]
+}

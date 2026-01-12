@@ -1,0 +1,58 @@
+[
+  {
+    "rule": "skip_ai_if_data_stale",
+    "when": {
+      "dataset": "work_orders",
+      "maxDataAgeDays": 30
+    },
+    "action": "deny_ai",
+    "reason": "Data older than allowed window"
+  },
+  {
+    "rule": "route_to_rules_when_on_target",
+    "when": {
+      "kpi": "work_order_ageing",
+      "threshold": { "operator": "<=", "value": 3 }
+    },
+    "action": "rules_only",
+    "reason": "Within ageing target"
+  },
+  {
+    "rule": "enable_ai_on_anomaly",
+    "when": {
+      "kpi": "on_time_delivery",
+      "deltaPct": 5,
+      "direction": "drop"
+    },
+    "action": "allow_ai",
+    "params": {
+      "model": "gemini-2.5-flash",
+      "maxTokens": 512,
+      "temperature": 0.2
+    },
+    "reason": "OTD drop exceeds 5%"
+  },
+  {
+    "rule": "throttle_ai_on_budget_pressure",
+    "when": {
+      "budget": {
+        "remainingUsd": 2,
+        "period": "daily"
+      }
+    },
+    "action": "throttle",
+    "params": {
+      "maxCalls": 3,
+      "backoffSeconds": 900
+    },
+    "reason": "Budget nearly exhausted"
+  },
+  {
+    "rule": "escalate_when_costly",
+    "when": {
+      "estimatedCostUsd": 5
+    },
+    "action": "require_approval",
+    "reason": "AI call cost exceeds threshold"
+  }
+]

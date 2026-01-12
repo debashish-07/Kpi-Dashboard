@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-01-12T10:54:38.553366",
+  "status": "healthy",
+  "checks": {
+    "data_validated": {
+      "status": true,
+      "message": "Ready"
+    },
+    "rules_passed": {
+      "status": true,
+      "message": "Ready"
+    },
+    "ai_within_budget": {
+      "status": true,
+      "message": "Ready"
+    },
+    "no_active_alerts": {
+      "status": true,
+      "message": "Ready"
+    }
+  },
+  "metrics": {
+    "kpi_calculation_time_ms": 0,
+    "data_records_processed": 0,
+    "confidence_score_avg": 0,
+    "cache_hit_rate": 0,
+    "ai_budget_used": 0,
+    "ai_budget_limit": 100
+  }
+}

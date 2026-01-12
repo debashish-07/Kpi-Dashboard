@@ -1,0 +1,240 @@
+{
+  "year": 2026,
+  "period": "2026-01-01 to 2026-12-31",
+  "year_to_date_kpis": {
+    "Total Orders": 22,
+    "Completed": 19,
+    "In Progress": 2,
+    "Pending": 1,
+    "Total Revenue": "$3,110,000",
+    "Completed Revenue": "$2,720,000",
+    "Completion Rate": "86.4%",
+    "Avg Days to Complete": "10.7",
+    "On-Time Delivery": "47.4%",
+    "Avg Order Value": "$141,364"
+  },
+  "quarters": {
+    "Q1_2026": {
+      "period": "2026-01-01 to 2026-03-31",
+      "kpis": {
+        "Total Orders": 5,
+        "Completed": 4,
+        "In Progress": 1,
+        "Pending": 0,
+        "Total Revenue": "$650,000",
+        "Completed Revenue": "$520,000",
+        "Completion Rate": "80.0%",
+        "Avg Days to Complete": "9.5",
+        "On-Time Delivery": "75.0%",
+        "Avg Order Value": "$130,000"
+      },
+      "orders": [
+        {
+          "id": "WO-2026-001",
+          "customer": "NovaWorks",
+          "amount": 135000,
+          "status": "Completed",
+          "days": 9
+        },
+        {
+          "id": "WO-2026-002",
+          "customer": "BrightData",
+          "amount": 125000,
+          "status": "Completed",
+          "days": 8
+        },
+        {
+          "id": "WO-2026-003",
+          "customer": "SkyNetics",
+          "amount": 115000,
+          "status": "Completed",
+          "days": 10
+        },
+        {
+          "id": "WO-2026-004",
+          "customer": "CodeAxis",
+          "amount": 145000,
+          "status": "Completed",
+          "days": 11
+        },
+        {
+          "id": "WO-2026-005",
+          "customer": "OmniCloud",
+          "amount": 130000,
+          "status": "In Progress",
+          "days": 6
+        }
+      ]
+    },
+    "Q2_2026": {
+      "period": "2026-04-01 to 2026-06-30",
+      "kpis": {
+        "Total Orders": 6,
+        "Completed": 5,
+        "In Progress": 1,
+        "Pending": 0,
+        "Total Revenue": "$835,000",
+        "Completed Revenue": "$715,000",
+        "Completion Rate": "83.3%",
+        "Avg Days to Complete": "11.0",
+        "On-Time Delivery": "40.0%",
+        "Avg Order Value": "$139,167"
+      },
+      "orders": [
+        {
+          "id": "WO-2026-006",
+          "customer": "BlueLogic",
+          "amount": 150000,
+          "status": "Completed",
+          "days": 12
+        },
+        {
+          "id": "WO-2026-007",
+          "customer": "EdgeLabs",
+          "amount": 140000,
+          "status": "Completed",
+          "days": 10
+        },
+        {
+          "id": "WO-2026-008",
+          "customer": "DataForge",
+          "amount": 125000,
+          "status": "Completed",
+          "days": 9
+        },
+        {
+          "id": "WO-2026-009",
+          "customer": "VertexAI",
+          "amount": 165000,
+          "status": "Completed",
+          "days": 13
+        },
+        {
+          "id": "WO-2026-010",
+          "customer": "StreamBase",
+          "amount": 135000,
+          "status": "Completed",
+          "days": 11
+        },
+        {
+          "id": "WO-2026-011",
+          "customer": "HyperNet",
+          "amount": 120000,
+          "status": "In Progress",
+          "days": 5
+        }
+      ]
+    },
+    "Q3_2026": {
+      "period": "2026-07-01 to 2026-09-30",
+      "kpis": {
+        "Total Orders": 6,
+        "Completed": 5,
+        "In Progress": 0,
+        "Pending": 1,
+        "Total Revenue": "$865,000",
+        "Completed Revenue": "$725,000",
+        "Completion Rate": "83.3%",
+        "Avg Days to Complete": "11.0",
+        "On-Time Delivery": "40.0%",
+        "Avg Order Value": "$144,167"
+      },
+      "orders": [
+        {
+          "id": "WO-2026-012",
+          "customer": "ClearWave",
+          "amount": 155000,
+          "status": "Completed",
+          "days": 12
+        },
+        {
+          "id": "WO-2026-013",
+          "customer": "AetherSoft",
+          "amount": 135000,
+          "status": "Completed",
+          "days": 10
+        },
+        {
+          "id": "WO-2026-014",
+          "customer": "GridSense",
+          "amount": 145000,
+          "status": "Completed",
+          "days": 11
+        },
+        {
+          "id": "WO-2026-015",
+          "customer": "SignalHub",
+          "amount": 160000,
+          "status": "Completed",
+          "days": 13
+        },
+        {
+          "id": "WO-2026-016",
+          "customer": "DataPulse",
+          "amount": 130000,
+          "status": "Completed",
+          "days": 9
+        },
+        {
+          "id": "WO-2026-017",
+          "customer": "CyberNova",
+          "amount": 140000,
+          "status": "Pending",
+          "days": 2
+        }
+      ]
+    },
+    "Q4_2026": {
+      "period": "2026-10-01 to 2026-12-31",
+      "kpis": {
+        "Total Orders": 5,
+        "Completed": 5,
+        "In Progress": 0,
+        "Pending": 0,
+        "Total Revenue": "$760,000",
+        "Completed Revenue": "$760,000",
+        "Completion Rate": "100.0%",
+        "Avg Days to Complete": "11.2",
+        "On-Time Delivery": "40.0%",
+        "Avg Order Value": "$152,000"
+      },
+      "orders": [
+        {
+          "id": "WO-2026-018",
+          "customer": "ZenithAI",
+          "amount": 170000,
+          "status": "Completed",
+          "days": 14
+        },
+        {
+          "id": "WO-2026-019",
+          "customer": "Pathfinder",
+          "amount": 145000,
+          "status": "Completed",
+          "days": 11
+        },
+        {
+          "id": "WO-2026-020",
+          "customer": "NeuronLabs",
+          "amount": 150000,
+          "status": "Completed",
+          "days": 12
+        },
+        {
+          "id": "WO-2026-021",
+          "customer": "InfraWorks",
+          "amount": 155000,
+          "status": "Completed",
+          "days": 10
+        },
+        {
+          "id": "WO-2026-022",
+          "customer": "CloudBridge",
+          "amount": 140000,
+          "status": "Completed",
+          "days": 9
+        }
+      ]
+    }
+  }
+}

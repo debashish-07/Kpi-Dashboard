@@ -1,0 +1,52 @@
+{
+  "rules": [
+    {
+      "ruleId": "on_time_delivery_rule",
+      "name": "On-Time Delivery Calculation",
+      "description": "Count deliveries completed by due date / total deliveries * 100",
+      "logic": {
+        "type": "aggregate",
+        "operation": "percentage",
+        "numerator": "deliveries.status == 'completed' AND deliveries.date <= deliveries.dueDate",
+        "denominator": "deliveries.status IN ('completed', 'pending')"
+      },
+      "dataSources": ["deliveries.csv"],
+      "dependencies": [],
+      "priority": "critical",
+      "version": "1.0"
+    },
+    {
+      "ruleId": "work_order_ageing_rule",
+      "name": "Work Order Ageing Calculation",
+      "description": "Average days from creation to completion",
+      "logic": {
+        "type": "aggregate",
+        "operation": "average",
+        "field": "workOrders.daysToComplete",
+        "filter": "workOrders.status == 'completed' AND month(workOrders.completedDate) == current_month"
+      },
+      "dataSources": ["work_orders.csv"],
+      "dependencies": [],
+      "priority": "critical",
+      "version": "1.0"
+    },
+    {
+      "ruleId": "pending_orders_rule",
+      "name": "Pending Orders Count",
+      "description": "Count of work orders not yet completed",
+      "logic": {
+        "type": "count",
+        "filter": "workOrders.status IN ('pending', 'in_progress')"
+      },
+      "dataSources": ["work_orders.csv"],
+      "dependencies": [],
+      "priority": "high",
+      "version": "1.0"
+    }
+  ],
+  "metadata": {
+    "lastUpdated": "2026-01-09T11:05:00Z",
+    "totalRules": 3,
+    "validationStatus": "passed"
+  }
+}

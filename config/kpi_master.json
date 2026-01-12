@@ -1,0 +1,66 @@
+{
+  "kpis": [
+    {
+      "id": "otd",
+      "name": "On-Time Delivery",
+      "description": "Percentage of deliveries completed on or before scheduled date",
+      "owner": "Logistics",
+      "source": "SALES_ORDERS",
+      "target": 95,
+      "unit": "%",
+      "threshold": {
+        "warning": 90,
+        "critical": 85
+      },
+      "severity": "high",
+      "frequency": "daily",
+      "calculationRule": "on_time_delivery_rule",
+      "active": true,
+      "createdAt": "2025-01-01",
+      "lastModified": "2026-01-09"
+    },
+    {
+      "id": "woa",
+      "name": "Work Order Ageing",
+      "description": "Average days to complete a work order",
+      "owner": "Operations",
+      "source": "WORK_ORDERS",
+      "target": 3,
+      "unit": "days",
+      "threshold": {
+        "warning": 4,
+        "critical": 5
+      },
+      "severity": "high",
+      "frequency": "daily",
+      "calculationRule": "work_order_ageing_rule",
+      "active": true,
+      "createdAt": "2025-01-01",
+      "lastModified": "2026-01-09"
+    },
+    {
+      "id": "orders_pending",
+      "name": "Pending Orders",
+      "description": "Count of work orders awaiting processing",
+      "owner": "Operations",
+      "source": "WORK_ORDERS",
+      "target": 0,
+      "unit": "orders",
+      "threshold": {
+        "warning": 10,
+        "critical": 25
+      },
+      "severity": "medium",
+      "frequency": "daily",
+      "calculationRule": "pending_orders_rule",
+      "active": true,
+      "createdAt": "2025-01-01",
+      "lastModified": "2026-01-09"
+    }
+  ],
+  "metadata": {
+    "lastUpdated": "2026-01-10T22:45:00Z",
+    "version": "1.1",
+    "totalKPIs": 3
+  }
+}
