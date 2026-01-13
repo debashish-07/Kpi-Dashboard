@@ -631,6 +631,249 @@ def log_ai_call() -> tuple[Response, Literal[200]] | tuple[Response, Literal[500
 
 
 # ============================================================================
+# AI EXPLAINER ENDPOINTS (TIER-1 INTEGRATION)
+# ============================================================================
+# CORE RULE: AI explains, summarizes, compares. Never calculates, decides, approves.
+# PILLAR 5: Reporting & Analytics - Explanation Engine
+# All functions use derived data only (no raw CSV access)
+# Rate limit: 10 calls/day, 30-day cache, graceful fallback without API key
+
+from ai_explainer import get_ai_explainer
+
+@app.route('/api/ai/explain-exception', methods=['POST'])
+def ai_explain_exception() -> tuple[Response, Literal[200]] | tuple[Response, Literal[500]]:
+    """
+    Explain why a KPI missed its target.
+    
+    POST body:
+    {
+        "kpiName": "Work Order Ageing",
+        "target": 2.0,
+        "actual": 4.2,
+        "trend": "up",
+        "period": "2026-Q1",
+        "historicalContext": [1.8, 2.1, 3.5, 4.2]
+    }
+    
+    Returns: { "primaryCause": "...", "contributingFactors": [...], "confidence": "High|Medium|Low" }
+    CORE RULE COMPLIANCE: Explains only, does not recommend action or decide approval.
+    """
+    try:
+        data = request.json
+        
+        # Initialize AI explainer
+        explainer = get_ai_explainer(api_key=os.getenv('GEMINI_API_KEY'))
+        
+        # Get explanation
+        result = explainer.explain_kpi_exception(
+            kpi_name=data.get('kpiName'),
+            target=float(data.get('target', 0)),
+            actual=float(data.get('actual', 0)),
+            trend=data.get('trend', 'stable'),
+            period=data.get('period', 'current'),
+            historical_context=data.get('historicalContext', [])
+        )
+        
+        # Log the call
+        cost_manager.log_ai_call(
+            call_type='kpi_exception_explanation',
+            model='gemini-2.5-flash',
+            estimated_cost=0.001,
+            tokens_used=150
+        )
+        
+        return jsonify({
+            'kpi': data.get('kpiName'),
+            'explanation': result,
+            'callStatus': explainer.get_call_status(),
+            'timestamp': datetime.now().isoformat()
+        }), 200
+        
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+
+@app.route('/api/ai/executive-summary', methods=['POST'])
+def ai_executive_summary() -> tuple[Response, Literal[200]] | tuple[Response, Literal[500]]:
+    """
+    Generate executive summary for a module.
+    
+    POST body:
+    {
+        "moduleName": "Operations",
+        "period": "2026-Q1",
+        "kpisSummary": {
+            "workOrderAgeing": 2.1,
+            "efficiency": 92.5
+        },
+        "exceptions": ["Work Order Ageing", "Inventory Stock"]
+    }
+    
+    Returns: { "summary": "6+ line executive brief" }
+    CORE RULE COMPLIANCE: Summarizes trends and outcomes, does not recommend actions.
+    """
+    try:
+        data = request.json
+        
+        # Initialize AI explainer
+        explainer = get_ai_explainer(api_key=os.getenv('GEMINI_API_KEY'))
+        
+        # Get summary
+        summary = explainer.generate_executive_summary(
+            module_name=data.get('moduleName'),
+            period=data.get('period'),
+            kpis_summary=data.get('kpisSummary', {}),
+            exceptions=data.get('exceptions', [])
+        )
+        
+        # Log the call
+        cost_manager.log_ai_call(
+            call_type='executive_summary',
+            model='gemini-2.5-flash',
+            estimated_cost=0.001,
+            tokens_used=200
+        )
+        
+        return jsonify({
+            'module': data.get('moduleName'),
+            'period': data.get('period'),
+            'summary': summary,
+            'callStatus': explainer.get_call_status(),
+            'timestamp': datetime.now().isoformat()
+        }), 200
+        
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+
+@app.route('/api/ai/explain-chart', methods=['POST'])
+def ai_explain_chart() -> tuple[Response, Literal[200]] | tuple[Response, Literal[500]]:
+    """
+    Explain what a dashboard chart shows.
+    
+    POST body:
+    {
+        "chartTitle": "Work Order Ageing Trend",
+        "values": [1.8, 2.1, 3.5, 4.2, 3.9],
+        "labels": ["Jan", "Feb", "Mar", "Apr", "May"],
+        "trend": "up"
+    }
+    
+    Returns: { "explanation": "2-3 sentence description" }
+    CORE RULE COMPLIANCE: Describes visualization only, does not interpret causation.
+    """
+    try:
+        data = request.json
+        
+        # Initialize AI explainer
+        explainer = get_ai_explainer(api_key=os.getenv('GEMINI_API_KEY'))
+        
+        # Get explanation
+        explanation = explainer.explain_chart(
+            chart_title=data.get('chartTitle'),
+            values=data.get('values', []),
+            labels=data.get('labels', []),
+            trend=data.get('trend', 'stable')
+        )
+        
+        # Log the call
+        cost_manager.log_ai_call(
+            call_type='chart_explanation',
+            model='gemini-2.5-flash',
+            estimated_cost=0.001,
+            tokens_used=100
+        )
+        
+        return jsonify({
+            'chart': data.get('chartTitle'),
+            'explanation': explanation,
+            'callStatus': explainer.get_call_status(),
+            'timestamp': datetime.now().isoformat()
+        }), 200
+        
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+
+@app.route('/api/ai/decision-confidence', methods=['POST'])
+def ai_decision_confidence() -> tuple[Response, Literal[200]] | tuple[Response, Literal[500]]:
+    """
+    Explain why a decision has a certain confidence level.
+    
+    POST body:
+    {
+        "kpiId": "work_order_ageing",
+        "confidenceLevel": "High",
+        "activeExceptions": 2,
+        "stabilizationStatus": "Stabilizing"
+    }
+    
+    Returns: { "explanation": "1-2 sentence rationale" }
+    CORE RULE COMPLIANCE: Explains confidence factors, does not recommend actions.
+    """
+    try:
+        data = request.json
+        
+        # Initialize AI explainer
+        explainer = get_ai_explainer(api_key=os.getenv('GEMINI_API_KEY'))
+        
+        # Get explanation
+        explanation = explainer.explain_decision_confidence(
+            kpi_id=data.get('kpiId'),
+            confidence_level=data.get('confidenceLevel', 'Medium'),
+            active_exceptions=int(data.get('activeExceptions', 0)),
+            stabilization_status=data.get('stabilizationStatus', 'Stable')
+        )
+        
+        # Log the call
+        cost_manager.log_ai_call(
+            call_type='decision_confidence_explanation',
+            model='gemini-2.5-flash',
+            estimated_cost=0.001,
+            tokens_used=80
+        )
+        
+        return jsonify({
+            'kpi': data.get('kpiId'),
+            'confidenceLevel': data.get('confidenceLevel'),
+            'explanation': explanation,
+            'callStatus': explainer.get_call_status(),
+            'timestamp': datetime.now().isoformat()
+        }), 200
+        
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+
+@app.route('/api/ai/status', methods=['GET'])
+def ai_status() -> tuple[Response, Literal[200]]:
+    """
+    Get AI service status and usage statistics.
+    
+    Returns: {
+        "apiAvailable": true,
+        "callsUsedToday": 3,
+        "dailyLimit": 10,
+        "remaining": 7,
+        "cacheActive": true,
+        "cacheAge": "30 days max"
+    }
+    """
+    explainer = get_ai_explainer(api_key=os.getenv('GEMINI_API_KEY'))
+    status = explainer.get_call_status()
+    
+    return jsonify({
+        'apiAvailable': status['api_available'],
+        'callsUsedToday': status['calls_used'],
+        'dailyLimit': status['daily_limit'],
+        'remaining': status['remaining'],
+        'cacheActive': status['cache_active'],
+        'cacheAge': '30 days max',
+        'timestamp': datetime.now().isoformat()
+    }), 200
+
+
+# ============================================================================
 # VALIDATION & TESTING ENDPOINTS
 # ============================================================================
 
